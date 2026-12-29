@@ -1,6 +1,6 @@
 # WorkSphere — Enterprise Workforce & Task Management System
 
-**WorkSphere** is a RESTful enterprise backend built with **C# / .NET 10**, **ASP.NET Core Web API**, **Entity Framework Core**, **SQL Server**, **Redis**, **Hangfire**, and **Clean Architecture**.
+**WorkSphere** is a RESTful enterprise backend and modern React + TypeScript frontend built with **C# / .NET 10**, **ASP.NET Core Web API**, **Entity Framework Core**, **PostgreSQL**, **Redis**, **Hangfire**, and **Clean Architecture**.
 
 ---
 
@@ -89,6 +89,7 @@ cp .env.example .env
 docker compose up --build -d
 ```
 
+- **Web UI (React)**: `http://localhost:3000`
 - **Swagger UI**: `http://localhost:8080/swagger`
 - **Health Check**: `http://localhost:8080/health`
 - **Hangfire Dashboard**: `http://localhost:8080/hangfire`

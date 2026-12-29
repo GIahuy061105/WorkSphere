@@ -42,7 +42,7 @@ public class EmployeeConfiguration : IEntityTypeConfiguration<Employee>
         builder.Property(e => e.JobTitle).IsRequired().HasMaxLength(100);
         builder.HasIndex(e => e.EmployeeCode).IsUnique();
         builder.HasIndex(e => e.Email);
-        builder.HasIndex(e => e.UserId).IsUnique().HasFilter("[UserId] IS NOT NULL");
+        builder.HasIndex(e => e.UserId).IsUnique().HasFilter("\"UserId\" IS NOT NULL");
         builder.HasOne(e => e.Department).WithMany(d => d.Employees).HasForeignKey(e => e.DepartmentId).OnDelete(DeleteBehavior.Restrict);
         builder.HasOne(e => e.User).WithOne(u => u.Employee).HasForeignKey<Employee>(e => e.UserId).OnDelete(DeleteBehavior.SetNull);
     }
@@ -70,7 +70,7 @@ public class ProjectConfiguration : IEntityTypeConfiguration<Project>
         builder.Property(p => p.Code).IsRequired().HasMaxLength(30);
         builder.Property(p => p.Description).HasMaxLength(2000);
         builder.Property(p => p.Budget).HasPrecision(18, 2);
-        builder.Property(p => p.RowVersion).IsRowVersion().IsConcurrencyToken();
+        builder.Property(p => p.RowVersion).IsConcurrencyToken().ValueGeneratedNever();
         builder.HasIndex(p => p.Code).IsUnique();
         builder.HasIndex(p => p.Status);
     }

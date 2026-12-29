@@ -8,9 +8,9 @@ public class WorkSphereDbContextFactory : IDesignTimeDbContextFactory<WorkSphere
     public WorkSphereDbContext CreateDbContext(string[] args)
     {
         var optionsBuilder = new DbContextOptionsBuilder<WorkSphereDbContext>();
-        optionsBuilder.UseSqlServer(
-            "Server=localhost,1433;Database=WorkSphereDb;User Id=sa;Password=YourStrong@Password123;TrustServerCertificate=True;",
-            sql => sql.MigrationsAssembly(typeof(WorkSphereDbContext).Assembly.FullName));
+        optionsBuilder.UseNpgsql(
+            "Host=localhost;Port=5432;Database=WorkSphereDb;Username=postgres;Password=postgres",
+            npgsql => npgsql.MigrationsAssembly(typeof(WorkSphereDbContext).Assembly.FullName));
 
         return new WorkSphereDbContext(optionsBuilder.Options);
     }

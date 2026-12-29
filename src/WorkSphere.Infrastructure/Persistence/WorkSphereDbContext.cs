@@ -56,26 +56,15 @@ public class WorkSphereDbContext : DbContext, IApplicationDbContext
         modelBuilder.Entity<Project>().HasQueryFilter(e => !e.IsDeleted);
         modelBuilder.Entity<WorkTask>().HasQueryFilter(e => !e.IsDeleted);
         modelBuilder.Entity<TaskComment>().HasQueryFilter(e => !e.IsDeleted);
-
-        // SQLite/InMemory do not auto-generate SQL Server rowversion columns
-        if (!Database.IsSqlServer())
-        {
-            modelBuilder.Entity<Project>().Property(p => p.RowVersion).ValueGeneratedNever();
-            modelBuilder.Entity<WorkTask>().Property(t => t.RowVersion).ValueGeneratedNever();
-        }
     }
 
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
-        // For non-SQL Server providers (e.g. SQLite/InMemory in tests), manually bump RowVersion on Add/Modify
-        if (!Database.IsSqlServer())
+        foreach (var entry in ChangeTracker.Entries<IHasRowVersion>())
         {
-            foreach (var entry in ChangeTracker.Entries<IHasRowVersion>())
+            if (entry.State == EntityState.Added || entry.State == EntityState.Modified)
             {
-                if (entry.State == EntityState.Added || entry.State == EntityState.Modified)
-                {
-                    entry.Entity.RowVersion = Guid.NewGuid().ToByteArray();
-                }
+                entry.Entity.RowVersion = Guid.NewGuid().ToByteArray();
             }
         }
 

@@ -1,17 +1,18 @@
 services:
-  sqlserver:
-    image: mcr.microsoft.com/mssql/server:2022-latest
-    container_name: worksphere-sqlserver
+  postgres:
+    image: postgres:16-alpine
+    container_name: worksphere-postgres
     environment:
-      ACCEPT_EULA: "Y"
-      MSSQL_SA_PASSWORD: "${SA_PASSWORD:-YourStrong@Password123}"
+      POSTGRES_DB: WorkSphereDb
+      POSTGRES_USER: "${POSTGRES_USER:-postgres}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-postgres}"
     ports:
-      - "1433:1433"
+      - "5432:5432"
     volumes:
-      - sqlserver_data:/var/opt/mssql
+      - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"${SA_PASSWORD:-YourStrong@Password123}\" -C -Q \"SELECT 1\" || exit 1"]
-      interval: 10s
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d WorkSphereDb"]
+      interval: 5s
       timeout: 5s
       retries: 10
 
@@ -32,13 +33,13 @@ services:
       dockerfile: src/WorkSphere.API/Dockerfile
     container_name: worksphere-api
     depends_on:
-      sqlserver:
+      postgres:
         condition: service_healthy
       redis:
         condition: service_healthy
     environment:
       ASPNETCORE_ENVIRONMENT: Development
-      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=WorkSphereDb;User Id=sa;Password=${SA_PASSWORD:-YourStrong@Password123};TrustServerCertificate=True;"
+      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=WorkSphereDb;Username=${POSTGRES_USER:-postgres};Password=${POSTGRES_PASSWORD:-postgres}"
       ConnectionStrings__Redis: "redis:6379"
       JwtSettings__SecretKey: "${JWT_SECRET_KEY:-WorkSphere_Super_Secret_Key_Change_In_Production_32Bytes!}"
       Hangfire__Enabled: "true"
@@ -57,4 +58,4 @@ services:
       - "3000:80"
 
 volumes:
-  sqlserver_data:
+  postgres_data:

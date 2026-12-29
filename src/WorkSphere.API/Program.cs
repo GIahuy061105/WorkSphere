@@ -75,7 +75,7 @@ if (autoMigrate)
     var context = scope.ServiceProvider.GetRequiredService<WorkSphereDbContext>();
     var hasher = scope.ServiceProvider.GetRequiredService<IPasswordHashService>();
 
-    if (context.Database.IsSqlServer())
+    if (context.Database.IsNpgsql())
     {
         await context.Database.MigrateAsync();
     }

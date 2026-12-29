@@ -14,7 +14,7 @@ public class WorkTaskConfiguration : IEntityTypeConfiguration<WorkTask>
         builder.Property(t => t.Description).HasMaxLength(4000);
         builder.Property(t => t.EstimatedHours).HasPrecision(10, 2);
         builder.Property(t => t.ActualHours).HasPrecision(10, 2);
-        builder.Property(t => t.RowVersion).IsRowVersion().IsConcurrencyToken();
+        builder.Property(t => t.RowVersion).IsConcurrencyToken().ValueGeneratedNever();
 
         builder.HasIndex(t => t.ProjectId);
         builder.HasIndex(t => new { t.ProjectId, t.Status, t.DueDate });
@@ -111,7 +111,7 @@ public class NotificationConfiguration : IEntityTypeConfiguration<Notification>
         builder.Property(n => n.ReferenceType).HasMaxLength(100);
         builder.Property(n => n.IdempotencyKey).HasMaxLength(200);
         builder.HasIndex(n => new { n.UserId, n.IsRead });
-        builder.HasIndex(n => n.IdempotencyKey).IsUnique().HasFilter("[IdempotencyKey] IS NOT NULL");
+        builder.HasIndex(n => n.IdempotencyKey).IsUnique().HasFilter("\"IdempotencyKey\" IS NOT NULL");
         builder.HasOne(n => n.User).WithMany(u => u.Notifications).HasForeignKey(n => n.UserId).OnDelete(DeleteBehavior.Cascade);
     }
 }
