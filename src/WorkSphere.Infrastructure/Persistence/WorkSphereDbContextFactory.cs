@@ -7,6 +7,7 @@ public class WorkSphereDbContextFactory : IDesignTimeDbContextFactory<WorkSphere
 {
     public WorkSphereDbContext CreateDbContext(string[] args)
     {
+        AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
         var optionsBuilder = new DbContextOptionsBuilder<WorkSphereDbContext>();
         optionsBuilder.UseNpgsql(
             "Host=localhost;Port=5432;Database=WorkSphereDb;Username=postgres;Password=postgres",
