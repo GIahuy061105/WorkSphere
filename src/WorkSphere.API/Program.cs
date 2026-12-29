@@ -25,8 +25,15 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("WorkSphereCors", policy =>
     {
-        var origins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
-            ?? new[] { "http://localhost:5173", "http://localhost:3000", "http://localhost:8080" };
+        var origins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>();
+        if (origins is null || origins.Length == 0)
+        {
+            var rawOrigins = builder.Configuration["Cors:AllowedOrigins"];
+            origins = !string.IsNullOrWhiteSpace(rawOrigins)
+                ? rawOrigins.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                : new[] { "http://localhost:5173", "http://localhost:3000", "http://localhost:8080", "https://work-sphere-ashen.vercel.app" };
+        }
+
         policy.WithOrigins(origins)
               .AllowAnyHeader()
               .AllowAnyMethod()
