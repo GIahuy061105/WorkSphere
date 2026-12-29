@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WorkSphere.API/WorkSphere.API.csproj" />
+    <Project Path="src/WorkSphere.Application/WorkSphere.Application.csproj" />
+    <Project Path="src/WorkSphere.Domain/WorkSphere.Domain.csproj" />
+    <Project Path="src/WorkSphere.Infrastructure/WorkSphere.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WorkSphere.IntegrationTests/WorkSphere.IntegrationTests.csproj" />
+    <Project Path="tests/WorkSphere.UnitTests/WorkSphere.UnitTests.csproj" />
+  </Folder>
+</Solution>
